@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Alder Bay Library of Things: borrow tools and equipment instead of buying them. Check pickup dates, reserve a tool for pickup and ask the assistant.">
+    <title>Alder Bay Library of Things · Borrow the tool, skip the purchase</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+    <script type="module" src="guided-tour.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top">Alder Bay <span>Library of Things</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#tools">Tools</a>
+        <a href="#reserve">Reserve</a>
+        <a href="#how">How it works</a>
+        <a href="#partner">Repair Café</a>
+        <a href="#assistant">Assistant</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">14 Quay Street · Alder Bay</p>
+        <h1 id="welcome">Borrow the tool.<br>Skip the purchase.</h1>
+        <p class="lede">A volunteer-run library of things for our town. Borrow what you need for the job, bring it back, and keep your money for something else.</p>
+        <p id="demo-note" class="demo-note">Demo site: reservations are kept in this browser tab only.</p>
+        <p class="intro-facts"><strong id="tool-count">12 tools to borrow</strong> · Free to borrow, refundable deposit at pickup · Tue-Sat at 14 Quay Street</p>
+      </section>
+
+      <section id="tools" aria-labelledby="tools-heading">
+        <div class="section-head">
+          <h2 id="tools-heading">What you can borrow</h2>
+          <p>Every tool is checked and cleaned between loans. Each card shows the loan length and the deposit, which you get back when the tool returns in working order.</p>
+        </div>
+        <div id="tool-list" class="tool-list"></div>
+        <noscript><p>Please turn on JavaScript to see the catalog and reserve a tool, or call the desk on 555-0119.</p></noscript>
+      </section>
+
+      <section id="check" class="checker" aria-labelledby="check-heading">
+        <h2 id="check-heading">Is it free on your date?</h2>
+        <p>Pick a tool and a pickup date. Pickups run from tomorrow up to 30 days ahead, on days the library is open.</p>
+        <div class="checker-row">
+          <div class="field">
+            <label for="avail-tool">Tool</label>
+            <select id="avail-tool"></select>
+          </div>
+          <div class="field">
+            <label for="avail-date">Pickup date</label>
+            <input id="avail-date" type="date">
+          </div>
+          <button id="avail-check" type="button">See if it's free</button>
+        </div>
+        <p id="avail-result" class="avail-result" role="status"></p>
+      </section>
+
+      <div class="reserve-layout">
+        <section id="reserve" class="panel" aria-labelledby="reserve-heading">
+          <h2 id="reserve-heading">Reserve for pickup</h2>
+          <p>Reserving is free. Pick your tool, a pickup date and a slot; we hold the tool for you during that slot. The deposit is paid at the desk when you collect it.</p>
+          <form id="res-form" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="res-tool">Tool</label>
+                <select id="res-tool" required></select>
+              </div>
+              <div class="field">
+                <label for="res-date">Pickup date</label>
+                <input id="res-date" type="date" required>
+              </div>
+              <div class="field">
+                <label for="res-slot">Pickup slot</label>
+                <select id="res-slot" required></select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="res-name">Your name</label>
+                <input id="res-name" name="name" autocomplete="name" maxlength="80" required>
+              </div>
+              <div class="field">
+                <label for="res-email">Email</label>
+                <input id="res-email" name="email" type="email" autocomplete="email" maxlength="120" required>
+              </div>
+              <div class="field">
+                <label for="res-phone">Phone <small>(optional)</small></label>
+                <input id="res-phone" name="phone" type="tel" autocomplete="tel" maxlength="20">
+              </div>
+            </div>
+            <p id="res-summary" class="summary"></p>
+            <button id="reserve-button" type="submit">Reserve for pickup</button>
+            <p id="res-form-message" class="form-message" role="status"></p>
+          </form>
+        </section>
+
+        <section id="your-reservations" class="panel" aria-labelledby="your-heading">
+          <h2 id="your-heading">Your reservations</h2>
+          <p>Reservations made in this tab appear here with their codes.</p>
+          <p id="reservations-empty">No reservations yet.</p>
+          <ul id="reservations-list" class="reservations-list"></ul>
+        </section>
+      </div>
+
+      <section id="how" aria-labelledby="how-heading">
+        <h2 id="how-heading">How it works</h2>
+        <div class="how-grid">
+          <div>
+            <h3>Opening hours</h3>
+            <ul id="hours-list" class="plain-list"></ul>
+            <p><a href="#reserve">Reserve a pickup slot online</a> or call the desk.</p>
+          </div>
+          <div>
+            <h3>Lending rules</h3>
+            <ul id="policy-list" class="policy-list"></ul>
+          </div>
+          <div>
+            <h3>Find us</h3>
+            <div id="org-facts" class="org-facts"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="partner" class="partner" aria-labelledby="partner-heading">
+        <p class="eyebrow">Neighbors</p>
+        <h2 id="partner-heading"><span id="partner-name">Alder Bay Repair Café</span></h2>
+        <p id="partner-about"></p>
+        <p><a id="partner-link" href="https://alderbay-repair.netlify.app/">Alder Bay Repair Café website</a> · Ask our assistant about repairs and it will ask the Repair Café's own agent, after you allow it.</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the Library of Things</h2>
+        <p>Ask about the tools, deposits and rules, check a pickup date, fill the reservation form, reserve a tool for pickup or cancel a reservation. The assistant can also ask our partner, Alder Bay Repair Café, about fixing something that's broken.</p>
+        <p class="assistant-note">Your messages and the page data the assistant reads go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens. Your key stays in this browser and is sent only to the provider you pick.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+
+        <div id="tour" class="tour">
+          <div class="tour-head">
+            <div>
+              <h3>Guided tour — no AI key needed</h3>
+              <p>Watch the assistant's five actions run on this page with real site data: read the shelf, check a date, fill the form, reserve with your OK, and the consent card for a partner site. Every step calls the same registered actions the chat uses.</p>
+            </div>
+            <div class="tour-buttons">
+              <button id="tour-start" type="button">Play the guided tour</button>
+              <button id="tour-next" type="button" disabled>Next step →</button>
+            </div>
+          </div>
+          <p id="tour-status" class="tour-status" role="status"></p>
+          <ol id="tour-log" class="tour-log"></ol>
+        </div>
+
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      Alder Bay Library of Things · 14 Quay Street, Alder Bay · 555-0119 · desk@alderbaythings.example · A demo site for the Open Agentic Web Challenge
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+{
+  "brand": "Alder Bay Repair Café Assistant",
+  "networks": [
+    {
+      "name": "alderbay_repair",
+      "front_man": "repair_desk",
+      "hocon": "./alderbay_repair.network.json",
+      "description": "Ask when the next repair events are, what the volunteers fix, what to bring and where the café meets.",
+      "tags": [
+        "agentified-website",
+        "repair-cafe",
+        "community"
+      ],
+      "sample_queries": [
+        "When is your next repair event, and what time should I come?",
+        "Can you fix a table lamp that has stopped working?",
+        "Do you repair washing machines or microwaves?",
+        "What should I bring to a repair café, and does a repair cost anything?",
+        "How can I volunteer as a repairer?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "alderbay_repair",
+    "front_man": "repair_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#8f4519"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "alderbay_repair",
+        "front_man": "repair_desk",
+        "aliases": [
+          "alderbay_repair",
+          "repair_desk"
+        ],
+        "url": "alderbay_repair"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_repair_state"
+    ]
+  }
+}

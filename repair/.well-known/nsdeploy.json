@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "alderbay_repair",
+      "front_man": "repair_desk",
+      "aliases": [
+        "alderbay_repair",
+        "repair_desk"
+      ],
+      "url": "alderbay_repair"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

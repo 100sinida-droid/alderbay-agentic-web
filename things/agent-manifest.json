@@ -1,0 +1,85 @@
+{
+  "brand": "Alder Bay Library of Things Assistant",
+  "networks": [
+    {
+      "name": "alderbay_things",
+      "front_man": "things_desk",
+      "hocon": "./alderbay_things.network.json",
+      "description": "Ask about the tools, deposits and lending rules, check pickup dates, reserve a tool for pickup or cancel a reservation.",
+      "tags": [
+        "agentified-website",
+        "library-of-things",
+        "community"
+      ],
+      "sample_queries": [
+        "Which tools do you lend, and what deposit does the tile saw need?",
+        "Is the tile saw free to pick up on the next Saturday? If not, when is it next free?",
+        "Put the carpet cleaner in the reservation form for the next open pickup day.",
+        "Reserve the tile saw for its next free pickup day in the 10:00-12:00 slot. I'm Sam Rivera, sam.rivera@example.com.",
+        "Cancel reservation AB-DEMO under demo@example.com.",
+        "My table lamp stopped working. Can someone fix it, and when is your next repair event?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://alderbay-repair.netlify.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner site in allowed_peers, after the visitor agrees on a consent card, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "alderbay_things",
+    "front_man": "things_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#145c4a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "alderbay_things",
+        "front_man": "things_desk",
+        "aliases": [
+          "alderbay_things",
+          "things_desk"
+        ],
+        "url": "alderbay_things"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_library_state",
+      "check_availability",
+      "fill_reservation_form",
+      "reserve_tool",
+      "cancel_reservation"
+    ]
+  }
+}

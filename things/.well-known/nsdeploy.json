@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "alderbay_things",
+      "front_man": "things_desk",
+      "aliases": [
+        "alderbay_things",
+        "things_desk"
+      ],
+      "url": "alderbay_things"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

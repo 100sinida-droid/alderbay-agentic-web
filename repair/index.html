@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Alder Bay Repair Café: volunteer repairers fix lamps, small appliances, bikes, clothing and small furniture at free monthly repair events. Find the next event and what to bring.">
+    <title>Alder Bay Repair Café · Fix it together</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top">Alder Bay <span>Repair Café</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#events">Next events</a>
+        <a href="#fix">What we fix</a>
+        <a href="#bring">What to bring</a>
+        <a href="#help">Volunteer</a>
+        <a href="#assistant">Assistant</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Alder Bay Community Hall · 3 Mill Lane</p>
+        <h1 id="welcome">Don't bin it.<br>Fix it together.</h1>
+        <p class="lede">Bring the lamp that won't light, the kettle that won't boil or the shirt missing a button. Our volunteer repairers will look at it with you, show you how to fix it, and send it home working.</p>
+        <p id="demo-note" class="demo-note">Demo site: this page is the public information sheet of a fictional volunteer repair café.</p>
+        <p class="intro-facts"><strong>Free repairs</strong> · Donations welcome · First Saturday of every month, 10:00-13:00</p>
+      </section>
+
+      <section id="events" aria-labelledby="events-heading">
+        <div class="section-head">
+          <h2 id="events-heading">Next repair events</h2>
+          <p>No booking is needed: sign in at the door. The last repair starts 30 minutes before the event ends.</p>
+        </div>
+        <ol id="event-list" class="event-list"></ol>
+        <noscript><p>Please turn on JavaScript to see the next events, or call 555-0164.</p></noscript>
+      </section>
+
+      <section id="fix" aria-labelledby="fix-heading">
+        <h2 id="fix-heading">What we fix — and what we can't</h2>
+        <div class="two-col">
+          <div class="panel">
+            <h3>We can fix</h3>
+            <ul id="fix-list" class="detail-list"></ul>
+          </div>
+          <div class="panel panel-warn">
+            <h3>We cannot fix</h3>
+            <ul id="cant-fix-list" class="detail-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="bring" aria-labelledby="bring-heading">
+        <h2 id="bring-heading">What to bring</h2>
+        <ul id="bring-list" class="plain-list"></ul>
+      </section>
+
+      <section id="how" aria-labelledby="how-heading">
+        <h2 id="how-heading">How an event works</h2>
+        <ol id="how-list" class="steps-list"></ol>
+        <div class="panel panels-row">
+          <div>
+            <h3>Donations</h3>
+            <p id="donation-block"></p>
+          </div>
+          <div id="help">
+            <h3>Volunteer with us</h3>
+            <p id="volunteer-block"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="find" aria-labelledby="find-heading">
+        <h2 id="find-heading">Find us</h2>
+        <div id="org-facts" class="org-facts"></div>
+        <div class="partner">
+          <h3 id="partner-name">Alder Bay Library of Things</h3>
+          <p id="partner-about"></p>
+          <p><a id="partner-link" href="https://alderbay-things.netlify.app/">Alder Bay Library of Things website</a> · Borrow the tools you need for your next repair.</p>
+        </div>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the Repair Café</h2>
+        <p>Ask when the next repair event is, whether we can fix your item, what to bring, whether repairs cost anything or how to volunteer.</p>
+        <p class="assistant-note">Your messages go to the LLM provider you choose in the settings below. Your key stays in this browser and is sent only to the provider you pick.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      Alder Bay Repair Café · Alder Bay Community Hall, 3 Mill Lane · 555-0164 · hello@alderbayrepair.example · A demo site for the Open Agentic Web Challenge
+    </footer>
+  </body>
+</html>
